@@ -11,6 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o *.zip -d mod
+      - run: sed -i 's/bool useReplay, bool/bool/; s/level, useReplay, /level, /' mod/src/main.cpp
       - uses: geode-sdk/build-geode-mod@main
         with:
           path: mod
